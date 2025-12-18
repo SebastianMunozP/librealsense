@@ -139,6 +139,7 @@ namespace librealsense
         
         initialize_fisheye_sensor( dev_info->get_context(), dev_info->get_group() );
 
+        #if !defined(__APPLE__) // Not supported by macos
         // Try to add HID endpoint
         auto hid_ep = create_hid_device( dev_info->get_context(), dev_info->get_group().hid_devices );
         if (hid_ep)
@@ -151,7 +152,7 @@ namespace librealsense
         //for FW >=5.16 the scale factor changes to 1000.0 since FW sends 32bit
         if (_fw_version >= firmware_version( 5, 16, 0, 0))
             get_raw_motion_sensor()->set_gyro_scale_factor( 10000.0 );
-
+        #endif
     }
 
 
